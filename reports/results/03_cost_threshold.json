@@ -1,18 +1,21 @@
 {
   "bayes": {
     "threshold": 0.16666666666666666,
-    "false_positives": 1924,
-    "false_negatives": 60,
-    "risk": 444.8
+    "false_positives": 1570,
+    "false_negatives": 50,
+    "risk": 455.0
   },
   "default": {
     "threshold": 0.5,
-    "false_positives": 700,
-    "false_negatives": 676,
-    "risk": 816.0
+    "false_positives": 563,
+    "false_negatives": 530,
+    "risk": 803.25
+  },
+  "p1_at_bayes": {
+    "risk": 632.25
   },
   "best_on_grid": {
-    "threshold": 0.192,
-    "risk": 442.2
+    "threshold": 0.156,
+    "risk": 453.0
   }
 }
