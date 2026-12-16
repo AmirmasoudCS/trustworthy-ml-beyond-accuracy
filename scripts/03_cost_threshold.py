@@ -42,6 +42,9 @@ def main():
         results[name] = {"threshold": t, "false_positives": fp, "false_negatives": fn,
                          "risk": risk(p, y, t, C_FP, C_FN)}
 
+    # Part 3c: the same threshold applied to the miscalibrated model p1
+    results["p1_at_bayes"] = {"risk": risk(expit(5 * z), y, bayes_t, C_FP, C_FN)}
+
     thresholds = np.linspace(0, 1, 501)
     risks = [risk(p, y, t, C_FP, C_FN) for t in thresholds]
     results["best_on_grid"] = {"threshold": float(thresholds[np.argmin(risks)]),
