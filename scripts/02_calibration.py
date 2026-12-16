@@ -33,7 +33,7 @@ def plot(before, after, y):
         for probs, color, label in [(before[name], POS, "before"), (after[name], NEG, "after T")]:
             conf, freq, _ = reliability_bins(probs, y)
             top.plot(conf, freq, "o-", color=color, label=label, alpha=0.85)
-            bottom.hist(probs, bins=np.linspace(0, 1, 16), histtype="step", color=color, lw=1.6)
+            bottom.hist(probs, bins=np.linspace(0, 1, 11), histtype="step", color=color, lw=1.6)
         top.set_title(f"{name}\nECE {ece(before[name], y):.3f} → {ece(after[name], y):.3f}")
         bottom.set_xlabel("Predicted probability")
     axes[0, 0].set_ylabel("Observed positive rate")
@@ -45,14 +45,17 @@ def plot(before, after, y):
 
 def main():
     apply_style()
-    z_val, y_val = make_synthetic(seed=1)  # used only to fit T
-    z, y = make_synthetic(seed=0)          # used only to evaluate
+    z_all, y_all = make_synthetic()
+    half = len(z_all) // 2
+    z_val, y_val = z_all[:half], y_all[:half]  # used only to fit T
+    z, y = z_all[half:], y_all[half:]          # test half
     before, after, results = {}, {}, {}
     for name, scale in MODELS.items():
         T = fit_temperature(scale * z_val, y_val)
         before[name] = expit(scale * z)
         after[name] = apply_temperature(scale * z, T)
-        results[name] = {"T": T, "before": evaluate(before[name], y),
+        results[name] = {"all_data": evaluate(expit(scale * z_all), y_all),
+                         "T": T, "before": evaluate(before[name], y),
                          "after": evaluate(after[name], y)}
     out = ROOT / "reports" / "results"
     out.mkdir(parents=True, exist_ok=True)
