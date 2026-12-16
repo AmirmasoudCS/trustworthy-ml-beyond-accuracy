@@ -13,7 +13,7 @@ python -m pytest
 | Part | Topic | Status | Key result |
 |---|---|---|---|
 | 1 | [AUC](reports/01_auc.md) | done | AUC = 0.833, unchanged by s³ |
-| 2 | Calibration | planned | |
+| 2 | [Calibration](reports/02_calibration.md) | done | Same AUC (0.804), very different ECE |
 | 3 | Cost-sensitive threshold | planned | |
 | 4 | Ensemble uncertainty | planned | |
 | 5 | Shortcuts and rare groups | planned | |
