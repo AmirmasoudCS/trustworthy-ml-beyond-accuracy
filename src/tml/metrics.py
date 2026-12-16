@@ -33,3 +33,15 @@ def ece(probs, labels, n_bins=15):
 
 def brier(probs, labels):
     return float(np.mean((np.asarray(probs) - np.asarray(labels)) ** 2))
+
+
+def error_counts(probs, labels, threshold):
+    """Return (false positives, false negatives) when predicting positive if p > threshold."""
+    pred, labels = np.asarray(probs) > threshold, np.asarray(labels) == 1
+    return int(np.sum(pred & ~labels)), int(np.sum(~pred & labels))
+
+
+def risk(probs, labels, threshold, c_fp, c_fn):
+    """Average cost per sample."""
+    fp, fn = error_counts(probs, labels, threshold)
+    return (c_fp * fp + c_fn * fn) / len(labels)
