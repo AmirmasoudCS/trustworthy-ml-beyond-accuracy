@@ -1,0 +1,14 @@
+{
+  "Sample 1\n(in distribution)": {
+    "mean": 0.8,
+    "total": 0.7219280948873623,
+    "aleatoric": 0.7210253686785558,
+    "epistemic": 0.0009027262088064925
+  },
+  "Sample 2\n(out of distribution)": {
+    "mean": 0.51,
+    "total": 0.9997114417528099,
+    "aleatoric": 0.7261120421736776,
+    "epistemic": 0.27359939957913226
+  }
+}
