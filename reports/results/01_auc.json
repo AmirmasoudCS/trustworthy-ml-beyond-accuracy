@@ -1,0 +1,8 @@
+{
+  "positives": 4,
+  "negatives": 6,
+  "pairs": 24,
+  "auc_pairs": 0.8333333333333334,
+  "auc_sklearn": 0.8333333333333334,
+  "auc_cubed": 0.8333333333333334
+}
