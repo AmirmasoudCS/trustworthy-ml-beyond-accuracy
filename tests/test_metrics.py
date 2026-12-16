@@ -26,3 +26,9 @@ def test_risk_by_hand():
     from tml.metrics import risk
     # one false positive and one false negative among four samples
     assert np.isclose(risk([0.9, 0.9, 0.1, 0.1], [1, 0, 1, 0], 0.5, 1000, 5000), 1500)
+
+
+def test_agreeing_models_have_no_epistemic_uncertainty():
+    from tml.metrics import decompose_uncertainty
+    r = decompose_uncertainty([0.5] * 5)
+    assert np.isclose(r["aleatoric"], 1) and np.isclose(r["epistemic"], 0)
