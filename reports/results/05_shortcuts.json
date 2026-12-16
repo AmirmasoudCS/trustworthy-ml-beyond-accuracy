@@ -1,0 +1,32 @@
+{
+  "ERM": {
+    "overall": 0.67135,
+    "worst_group": 0.3405666063893912,
+    "groups": {
+      "camel on sand": 0.9863230921704658,
+      "camel on grass": 0.3405666063893912,
+      "cow on sand": 0.37670017740981665,
+      "cow on grass": 0.9877675840978594
+    }
+  },
+  "Group reweighting": {
+    "overall": 0.8428,
+    "worst_group": 0.8338356439622262,
+    "groups": {
+      "camel on sand": 0.8426164519326066,
+      "camel on grass": 0.8338356439622262,
+      "cow on sand": 0.8426966292134831,
+      "cow on grass": 0.8521916411824668
+    }
+  },
+  "JTT": {
+    "overall": 0.81185,
+    "worst_group": 0.6871609403254972,
+    "groups": {
+      "camel on sand": 0.9300297324083251,
+      "camel on grass": 0.6871609403254972,
+      "cow on sand": 0.7019515079834417,
+      "cow on grass": 0.9304791029561672
+    }
+  }
+}
